@@ -2441,6 +2441,19 @@ class _AboutState extends State<_About> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              Text('Nullpoint',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              Text('Based on RustDesk').marginSymmetric(vertical: 4.0),
+              Text('Licensed under the GNU AGPL')
+                  .marginSymmetric(vertical: 4.0),
+              InkWell(
+                  onTap: () {
+                    launchUrlString('https://github.com/KawaDavid/rustdesk');
+                  },
+                  child: Text(
+                    'Source code: https://github.com/KawaDavid/rustdesk',
+                    style: linkStyle,
+                  ).marginSymmetric(vertical: 4.0)),
               const SizedBox(
                 height: 8.0,
               ),
@@ -2467,7 +2480,7 @@ class _AboutState extends State<_About> {
                   ).marginSymmetric(vertical: 4.0)),
               InkWell(
                   onTap: () {
-                    launchUrlString('https://rustdesk.com');
+                    launchUrlString('https://github.com/KawaDavid/rustdesk');
                   },
                   child: Text(
                     translate('Website'),
