@@ -2448,10 +2448,10 @@ class _AboutState extends State<_About> {
                   .marginSymmetric(vertical: 4.0),
               InkWell(
                   onTap: () {
-                    launchUrlString('https://github.com/KawaDavid/rustdesk');
+                    launchUrlString('https://github.com/KawaDavid/nullpoint');
                   },
                   child: Text(
-                    'Source code: https://github.com/KawaDavid/rustdesk',
+                    'Source code: https://github.com/KawaDavid/nullpoint',
                     style: linkStyle,
                   ).marginSymmetric(vertical: 4.0)),
               const SizedBox(
@@ -2480,7 +2480,7 @@ class _AboutState extends State<_About> {
                   ).marginSymmetric(vertical: 4.0)),
               InkWell(
                   onTap: () {
-                    launchUrlString('https://github.com/KawaDavid/rustdesk');
+                    launchUrlString('https://github.com/KawaDavid/nullpoint');
                   },
                   child: Text(
                     translate('Website'),
