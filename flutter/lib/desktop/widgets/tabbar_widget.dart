@@ -636,7 +636,7 @@ class _DesktopTabState extends State<DesktopTab>
                       child: Row(children: [
                         Offstage(
                           offstage: !showLogo,
-                          child: loadIcon(16),
+                          child: loadIcon(15),
                         ),
                         Offstage(
                             offstage: !showTitle,
