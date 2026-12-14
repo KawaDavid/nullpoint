@@ -374,7 +374,7 @@ class MyTheme {
     useMaterial3: false,
     brightness: Brightness.light,
     hoverColor: Color(0xFFEDE0FA),
-    scaffoldBackgroundColor: Color(0xFFF8F5FC),
+    scaffoldBackgroundColor: Color(0xFFF3ECFB),
     dialogBackgroundColor: Color(0xFFFFFFFF),
     appBarTheme: AppBarTheme(
       shadowColor: Colors.transparent,
@@ -392,11 +392,16 @@ class MyTheme {
     scrollbarTheme: scrollbarTheme,
     inputDecorationTheme: isDesktop
         ? InputDecorationTheme(
-            fillColor: Color(0xFFF0E7FA),
+            fillColor: Color(0xFFFFFFFF),
             filled: true,
             isDense: true,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
+              borderSide: BorderSide(color: Color(0xFFDDD2E9)),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: BorderSide(color: Color(0xFFDDD2E9)),
             ),
           )
         : null,
@@ -451,11 +456,11 @@ class MyTheme {
     listTileTheme: listTileTheme,
     menuBarTheme: MenuBarThemeData(
         style:
-            MenuStyle(backgroundColor: MaterialStatePropertyAll(Color(0xFFF8F5FC)))),
+            MenuStyle(backgroundColor: MaterialStatePropertyAll(Color(0xFFF3ECFB)))),
     colorScheme: ColorScheme.light(
         primary: MyTheme.accent,
         secondary: accent,
-        background: Color(0xFFF8F5FC),
+        background: Color(0xFFF3ECFB),
         surface: Color(0xFFFFFFFF)),
     popupMenuTheme: PopupMenuThemeData(
         color: Color(0xFFFFFFFF),

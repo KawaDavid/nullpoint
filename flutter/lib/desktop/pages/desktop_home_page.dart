@@ -130,7 +130,9 @@ class _DesktopHomePageState extends State<DesktopHomePage>
       value: gFFI.serverModel,
       child: Container(
         width: isIncomingOnly ? 280.0 : 200.0,
-        color: Theme.of(context).colorScheme.background,
+        color: Theme.of(context).brightness == Brightness.light
+            ? const Color(0xFFECE2F8)
+            : Theme.of(context).colorScheme.background,
         child: Stack(
           children: [
             Column(
