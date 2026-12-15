@@ -610,8 +610,8 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                 begin: Alignment.centerLeft,
                 end: Alignment.centerRight,
                 colors: [
-                  Color.fromARGB(255, 226, 66, 188),
-                  Color.fromARGB(255, 244, 114, 124),
+                  const Color(0xFF5E17B8),
+                  const Color(0xFF8E44E0),
                 ],
               )),
               padding: EdgeInsets.all(20),
