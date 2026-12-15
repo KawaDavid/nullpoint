@@ -160,6 +160,22 @@ pub fn translate(name: String) -> String {
     translate_locale(name, &locale)
 }
 
+// Nullpoint keeps APP_NAME = "RustDesk" for compatibility, so the display
+// name is swapped here. These texts refer to the real RustDesk (upstream
+// products, the public network, the Android service, attribution) and keep it.
+fn keeps_rustdesk_name(name: &str) -> bool {
+    name.starts_with("upgrade_rustdesk_server_pro")
+        || name.starts_with("upgrade_remote_rustdesk_client")
+        || matches!(
+            name,
+            "powered_by_me"
+                | "Based on RustDesk"
+                | "connecting_status"
+                | "server-oss-not-support-tip"
+                | "android_input_permission_tip2"
+        )
+}
+
 pub fn translate_locale(name: String, locale: &str) -> String {
     let lang = resolve_lang(
         &hbb_common::config::LocalConfig::get_option("lang"),
@@ -224,6 +240,9 @@ pub fn translate_locale(name: String, locale: &str) -> String {
         let mut s = s.to_string();
         if let Some(value) = placeholder_value.as_ref() {
             s = s.replace("{}", &value);
+        }
+        if crate::is_rustdesk() && s.contains("RustDesk") && !keeps_rustdesk_name(&name) {
+            s = s.replace("RustDesk", "Nullpoint");
         }
         if !crate::is_rustdesk() {
             if s.contains("RustDesk")
