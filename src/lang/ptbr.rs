@@ -763,5 +763,8 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("Lock canvas", "Bloquear tela"),
         ("Sync clipboard between sessions", "Sincronizar área de transferência entre sessões"),
         ("sync-clipboard-between-sessions-tip", "Texto ou imagens copiados em uma sessão remota também são enviados para a área de transferência das suas outras sessões conectadas."),
+        ("Based on RustDesk", "Baseado no RustDesk"),
+        ("Licensed under the GNU AGPL", "Licenciado sob a GNU AGPL"),
+        ("Source code", "Código-fonte"),
     ].iter().cloned().collect();
 }

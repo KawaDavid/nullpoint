@@ -2443,15 +2443,16 @@ class _AboutState extends State<_About> {
             children: [
               Text('Nullpoint',
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-              Text('Based on RustDesk').marginSymmetric(vertical: 4.0),
-              Text('Licensed under the GNU AGPL')
+              Text(translate('Based on RustDesk'))
+                  .marginSymmetric(vertical: 4.0),
+              Text(translate('Licensed under the GNU AGPL'))
                   .marginSymmetric(vertical: 4.0),
               InkWell(
                   onTap: () {
                     launchUrlString('https://github.com/KawaDavid/nullpoint');
                   },
                   child: Text(
-                    'Source code: https://github.com/KawaDavid/nullpoint',
+                    '${translate("Source code")}: https://github.com/KawaDavid/nullpoint',
                     style: linkStyle,
                   ).marginSymmetric(vertical: 4.0)),
               const SizedBox(
