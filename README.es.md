@@ -81,7 +81,13 @@ El paquete reemplaza una instalación normal de `rustdesk` y también el paquete
 ## Comportamientos conocidos
 
 - **Pantalla de inicio de sesión:** al conectarte en la pantalla de inicio de sesión después de reiniciar, la conexión se corta cuando el usuario entra en su cuenta ("Connection reset by peer"). Basta con volver a conectar y funciona con normalidad.
-- **Detener el servicio:** el botón Detener en los Ajustes y la opción de detener en la bandeja apagan y desactivan el servicio, y el acceso desatendido deja de funcionar. Para volver a activarlo, ve a **Ajustes → General → Servicio**.
+- **Detener el servicio:** el botón Detener en los Ajustes y la opción de detener en la bandeja apagan y desactivan el servicio, y el acceso desatendido deja de funcionar. La app guarda esta elección en su configuración como `stop-service = 'Y'`, y el servicio sigue apagándose solo mientras esté ahí, incluso después de reinstalar el paquete. Para volver a activarlo, ve a **Ajustes → General → Servicio**. Si el servicio sigue desactivado, cierra la app y corrige la opción a mano:
+
+   ```bash
+   pkill -u "$USER" -x rustdesk
+   sudo sed -i "s/^stop-service = 'Y'/stop-service = 'N'/" /root/.config/rustdesk/RustDesk2.toml ~/.config/rustdesk/RustDesk2.toml
+   sudo systemctl enable --now rustdesk
+   ```
 
 ## Seguridad
 

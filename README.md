@@ -81,7 +81,13 @@ The package replaces a regular `rustdesk` install and the older `rustdesk-unatte
 ## Known behavior
 
 - **Login screen:** when you connect at the login screen after a reboot, the connection drops once the user logs in ("Connection reset by peer"). Reconnect and it works normally.
-- **Stopping the service:** the Stop button in Settings and the stop option in the tray turn the service off and disable it, which ends unattended access. Start it again in **Settings → General → Service**.
+- **Stopping the service:** the Stop button in Settings and the stop option in the tray turn the service off and disable it, which ends unattended access. The app saves this choice in its config as `stop-service = 'Y'`, and the service keeps turning itself off while it is there, even after reinstalling the package. Start it again in **Settings → General → Service**. If the service stays disabled, close the app and fix the option by hand:
+
+   ```bash
+   pkill -u "$USER" -x rustdesk
+   sudo sed -i "s/^stop-service = 'Y'/stop-service = 'N'/" /root/.config/rustdesk/RustDesk2.toml ~/.config/rustdesk/RustDesk2.toml
+   sudo systemctl enable --now rustdesk
+   ```
 
 ## Security
 

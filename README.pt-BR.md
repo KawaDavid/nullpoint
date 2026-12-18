@@ -81,7 +81,13 @@ O pacote substitui uma instalação comum do `rustdesk` e também o pacote antig
 ## Comportamentos conhecidos
 
 - **Tela de login:** ao conectar na tela de login depois de reiniciar, a conexão cai quando o usuário entra na conta ("Connection reset by peer"). É só reconectar que funciona normalmente.
-- **Parar o serviço:** o botão Parar nas Configurações e a opção de parar na bandeja desligam e desativam o serviço, e o acesso não assistido deixa de funcionar. Para ligar de novo, vá em **Configurações → Geral → Serviço**.
+- **Parar o serviço:** o botão Parar nas Configurações e a opção de parar na bandeja desligam e desativam o serviço, e o acesso não assistido deixa de funcionar. O app guarda essa escolha na configuração como `stop-service = 'Y'`, e o serviço continua se desligando sozinho enquanto ela estiver lá, mesmo depois de reinstalar o pacote. Para ligar de novo, vá em **Configurações → Geral → Serviço**. Se o serviço continuar desativado, feche o app e corrija a opção manualmente:
+
+   ```bash
+   pkill -u "$USER" -x rustdesk
+   sudo sed -i "s/^stop-service = 'Y'/stop-service = 'N'/" /root/.config/rustdesk/RustDesk2.toml ~/.config/rustdesk/RustDesk2.toml
+   sudo systemctl enable --now rustdesk
+   ```
 
 ## Segurança
 
